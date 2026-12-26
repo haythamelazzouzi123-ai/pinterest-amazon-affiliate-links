@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Haytham's link maker</title>
-<meta name="claude:search" content="An Amazon affiliate link maker for Pinterest with 100 pin ideas in five topics. Enter an Amazon tracking ID, then copy a link, title and description for each pin, with the ad disclosure, and mark it posted. Also turns any product address into a link. Bright yellow page with a live pin preview. Also called an Associates link generator.">
+<meta name="claude:search" content="An Amazon affiliate link maker for Pinterest with 100 Dutch pin ideas in five topics for Belgium. Enter an Amazon tracking ID, then copy a link, title and description for each pin, with the ad disclosure, and mark it posted. Also turns any product address into a link. Bright yellow page with a live pin preview. Also called an Associates link generator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd23f,#2b2008);--ink:light-dark(#1d1430,#fff4d0);--card:light-dark(#fff,#1a1406);--line:light-dark(#8a7d92,#94845a);--red:light-dark(#c8143f,#ff8099);--on:light-dark(#fff,#1a1406)}
@@ -37,14 +37,14 @@ section+section{margin-top:clamp(36px,5vw,60px)}a{color:inherit}footer{padding-t
 <h1>Haytham's link maker</h1>
 <p>Paste an Amazon product and get your link, ready for Pinterest.</p>
 <label for="tag">Your Amazon tracking ID</label>
-<input type="text" id="tag" value="haytham-20" autocapitalize="off" spellcheck="false">
+<input type="text" id="tag" value="haytham-21" autocapitalize="off" spellcheck="false">
 <label class="tick" for="mine"><input type="checkbox" id="mine">Amazon gave me this exact ID</label>
 <label for="store">Amazon store you signed up with</label>
-<select id="store"><option value="com">United States (amazon.com)</option><option value="co.uk">United Kingdom (amazon.co.uk)</option><option value="ca">Canada (amazon.ca)</option><option value="de">Germany (amazon.de)</option><option value="fr">France (amazon.fr)</option><option value="es">Spain (amazon.es)</option><option value="it">Italy (amazon.it)</option><option value="nl">Netherlands (amazon.nl)</option><option value="com.be">Belgium (amazon.com.be)</option><option value="se">Sweden (amazon.se)</option><option value="pl">Poland (amazon.pl)</option><option value="ae">UAE (amazon.ae)</option><option value="sa">Saudi Arabia (amazon.sa)</option><option value="eg">Egypt (amazon.eg)</option><option value="in">India (amazon.in)</option><option value="com.au">Australia (amazon.com.au)</option></select>
+<select id="store"><option value="com.be">Belgium (amazon.com.be)</option><option value="com">United States (amazon.com)</option><option value="co.uk">United Kingdom (amazon.co.uk)</option><option value="ca">Canada (amazon.ca)</option><option value="de">Germany (amazon.de)</option><option value="fr">France (amazon.fr)</option><option value="es">Spain (amazon.es)</option><option value="it">Italy (amazon.it)</option><option value="nl">Netherlands (amazon.nl)</option><option value="se">Sweden (amazon.se)</option><option value="pl">Poland (amazon.pl)</option><option value="ae">UAE (amazon.ae)</option><option value="sa">Saudi Arabia (amazon.sa)</option><option value="eg">Egypt (amazon.eg)</option><option value="in">India (amazon.in)</option><option value="com.au">Australia (amazon.com.au)</option></select>
 <label for="url">Amazon product address</label>
-<input type="text" id="url" placeholder="https://www.amazon.com/dp/..." autocapitalize="off" spellcheck="false">
+<input type="text" id="url" placeholder="https://www.amazon.com.be/dp/..." autocapitalize="off" spellcheck="false">
 <label for="name">Name on the pin</label>
-<input type="text" id="name" value="Desk lamp" maxlength="80">
+<input type="text" id="name" value="Bureaulamp" maxlength="80">
 <div class="out"><p id="state" role="status"></p><b>Your link</b><code id="link"></code><b>Pin description</b><code id="text"></code>
 <div class="row"><button id="c1">Copy link</button><button id="c2">Copy description</button></div></div>
 </div>
@@ -56,20 +56,20 @@ section+section{margin-top:clamp(36px,5vw,60px)}a{color:inherit}footer{padding-t
 <path d="M192 302C192 284 268 284 268 302Z" fill="#c8143f"/><path d="M58 286H142V300H58Z" fill="#2f6fb0"/><path d="M66 272H134V286H66Z" fill="#fff"/><path d="M74 246H102V272H74Z" fill="#ffd23f"/><path d="M102 251q13 8 0 16" fill="none" stroke="#ffd23f" stroke-width="5"/>
 </svg><div><strong id="pn"></strong><small>Sample picture. Use your own photo on the real pin.</small></div></div>
 </section>
-<section><h2>100 pins to post</h2>
+<section><h2>100 Dutch pins to post</h2>
 <p id="count" role="status"></p>
-<p>Post 3 to 5 a day, each with your own picture. Each link opens Amazon's results for that item. For a stronger pin, find one exact product and paste its address at the top.</p>
+<p>Post 3 to 5 a day, each with its picture. Each link opens Amazon's results for that item. For a stronger pin, find one exact product and paste its address at the top.</p>
 <div class="topics" id="topics"></div><div class="list" id="list"></div></section>
 </main>
-<footer><p>Put this in your Pinterest profile: "As an Amazon Associate I earn from qualifying purchases."</p><p><a href="https://affiliate-program.amazon.com/">Get your tracking ID from Amazon Associates</a></p></footer>
+<footer><p>Put this in your Pinterest profile: "Als Amazon-partner verdien ik aan in aanmerking komende aankopen."</p><p><a href="https://affiliate-program.amazon.com.be/">Get your tracking ID from Amazon Associates</a></p></footer>
 <script src="pins.js"></script>
 <script>{
 const $=i=>document.getElementById(i),F=['tag','mine','store','url','name'];
-let idea='Desk lamp',topic=PINS[0].topic,posted=[];
+let idea='bureaulamp',topic=PINS[0].topic,posted=[];
 const topics=[...new Set(PINS.map(p=>p.topic))];
-try{const s=JSON.parse(localStorage.haythamLinks||'{}');F.forEach(i=>{if(i in s)$(i).type=='checkbox'?$(i).checked=s[i]:$(i).value=s[i]});if(s.idea)idea=String(s.idea);if(topics.includes(s.topic))topic=s.topic;if(Array.isArray(s.posted))posted=s.posted}catch{}
-const save=()=>{try{localStorage.haythamLinks=JSON.stringify({tag:$('tag').value,mine:$('mine').checked,store:$('store').value,url:$('url').value,name:$('name').value,idea,topic,posted})}catch{}};
-const AD='\n#ad This is an affiliate link. I earn a commission if you buy.';
+try{const s=JSON.parse(localStorage.haythamLinks||'{}');if(s.v!=2){for(const k of ['name','idea','topic','posted'])delete s[k];if(!s.mine){delete s.tag;delete s.store}}F.forEach(i=>{if(i in s)$(i).type=='checkbox'?$(i).checked=s[i]:$(i).value=s[i]});if(s.idea)idea=String(s.idea);if(topics.includes(s.topic))topic=s.topic;if(Array.isArray(s.posted))posted=s.posted}catch{}
+const save=()=>{try{localStorage.haythamLinks=JSON.stringify({v:2,tag:$('tag').value,mine:$('mine').checked,store:$('store').value,url:$('url').value,name:$('name').value,idea,topic,posted})}catch{}};
+const AD='\n#reclame Dit is een affiliatelink. Ik krijg een commissie als je iets koopt.';
 const search=q=>`https://www.amazon.${$('store').value}/s?k=`+encodeURIComponent(q).replace(/%20/g,'+');
 const tagged=u=>u+(u.includes('?')?'&':'?')+'tag='+$('tag').value.trim();
 const okTag=()=>/^[a-z0-9_-]+-\d{2}$/i.test($('tag').value.trim());
@@ -83,11 +83,11 @@ function parse(v){
   const a=u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})(?=\/|$)/i);
   return a?{u:`https://www.amazon.${h[1]}/dp/${a[1].toUpperCase()}`}:{e:'Open one product on Amazon, then copy its address.'}}
 function draw(){
-  const ok=okTag(),raw=$('url').value.trim(),n=$('name').value.trim()||'My Amazon find';
+  const ok=okTag(),raw=$('url').value.trim(),n=$('name').value.trim()||'Mijn Amazon-vondst';
   const p=raw?parse(raw):{u:search(idea)},id=ok&&$('mine').checked,ready=id&&!p.e;
   $('link').textContent=p.e||!ok?'No link yet':tagged(p.u);
-  $('text').textContent=n+'. Tap the pin to see it on Amazon.'+AD;
-  $('state').textContent=p.e||(!ok?'Enter your tracking ID. It looks like haytham-20.':ready?'Ready to post.':'Practice link only. It will not pay you until this is your real ID. Tick the box once Amazon gives it to you.');
+  $('text').textContent=n+'. Tik op de pin om het op Amazon te bekijken.'+AD;
+  $('state').textContent=p.e||(!ok?'Enter your tracking ID. It looks like haytham-21.':ready?'Ready to post.':'Practice link only. It will not pay you until this is your real ID. Tick the box once Amazon gives it to you.');
   $('c1').disabled=!ready;$('pn').textContent=n;
   $('count').textContent=`${posted.length} of ${PINS.length} posted.`+(id?'':' Links unlock when you enter your real ID and tick the box above.');
   document.querySelectorAll('[data-do=link]').forEach(b=>b.disabled=!id);
