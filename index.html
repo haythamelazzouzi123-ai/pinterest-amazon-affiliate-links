@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Haytham's link maker</title>
-<meta name="claude:search" content="An Amazon affiliate link maker for Pinterest. Enter an Amazon tracking ID, paste a product address or choose a popular search, then copy the finished link and pin text with the ad disclosure. Bright yellow page with a live pin preview. Also called an Associates link generator.">
+<meta name="claude:search" content="An Amazon affiliate link maker for Pinterest with 100 pin ideas in five topics. Enter an Amazon tracking ID, then copy a link, title and description for each pin, with the ad disclosure, and mark it posted. Also turns any product address into a link. Bright yellow page with a live pin preview. Also called an Associates link generator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd23f,#2b2008);--ink:light-dark(#1d1430,#fff4d0);--card:light-dark(#fff,#1a1406);--line:light-dark(#8a7d92,#94845a);--red:light-dark(#c8143f,#ff8099);--on:light-dark(#fff,#1a1406)}
@@ -23,9 +23,13 @@ button:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2
 .row{display:flex;flex-wrap:wrap;gap:10px}#state{font-weight:600;color:var(--red);margin:0 0 12px}
 .pin{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 14px 0 #0002}.pin svg{display:block;width:100%}
 .pin div{padding:16px 20px 22px}.pin strong{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}.pin small{font-size:14px}
-.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
-.ideas button{background:var(--card);color:var(--ink);border-radius:14px;min-height:58px}
-.ideas button[aria-pressed=true]{background:var(--red);color:var(--on)}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.topics button,.pinrow .row button{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.topics button[aria-pressed=true]{background:var(--red);color:var(--on);box-shadow:none}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.pinrow{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column}.pinrow h3{font-size:19px;line-height:1.25;margin:0 0 6px}.pinrow p{font-size:16px;margin:0 0 12px}
+.pinrow .row{margin-top:auto;gap:8px}.pinrow .row button{padding:8px 14px;font-size:15px}.pinrow .row button:disabled{opacity:.55}
+.pinrow.done h3,.pinrow.done p{opacity:.6}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;margin-top:8px}.foot a{padding:10px 0}
+select{width:100%;min-height:48px;padding:10px 14px;font:inherit;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 section+section{margin-top:clamp(36px,5vw,60px)}a{color:inherit}footer{padding-top:0;font-size:15px}
 @media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><main>
@@ -35,6 +39,8 @@ section+section{margin-top:clamp(36px,5vw,60px)}a{color:inherit}footer{padding-t
 <label for="tag">Your Amazon tracking ID</label>
 <input type="text" id="tag" value="haytham-20" autocapitalize="off" spellcheck="false">
 <label class="tick" for="mine"><input type="checkbox" id="mine">Amazon gave me this exact ID</label>
+<label for="store">Amazon store you signed up with</label>
+<select id="store"><option value="com">United States (amazon.com)</option><option value="co.uk">United Kingdom (amazon.co.uk)</option><option value="ca">Canada (amazon.ca)</option><option value="de">Germany (amazon.de)</option><option value="fr">France (amazon.fr)</option><option value="es">Spain (amazon.es)</option><option value="it">Italy (amazon.it)</option><option value="nl">Netherlands (amazon.nl)</option><option value="com.be">Belgium (amazon.com.be)</option><option value="se">Sweden (amazon.se)</option><option value="pl">Poland (amazon.pl)</option><option value="ae">UAE (amazon.ae)</option><option value="sa">Saudi Arabia (amazon.sa)</option><option value="eg">Egypt (amazon.eg)</option><option value="in">India (amazon.in)</option><option value="com.au">Australia (amazon.com.au)</option></select>
 <label for="url">Amazon product address</label>
 <input type="text" id="url" placeholder="https://www.amazon.com/dp/..." autocapitalize="off" spellcheck="false">
 <label for="name">Name on the pin</label>
@@ -50,37 +56,54 @@ section+section{margin-top:clamp(36px,5vw,60px)}a{color:inherit}footer{padding-t
 <path d="M192 302C192 284 268 284 268 302Z" fill="#c8143f"/><path d="M58 286H142V300H58Z" fill="#2f6fb0"/><path d="M66 272H134V286H66Z" fill="#fff"/><path d="M74 246H102V272H74Z" fill="#ffd23f"/><path d="M102 251q13 8 0 16" fill="none" stroke="#ffd23f" stroke-width="5"/>
 </svg><div><strong id="pn"></strong><small>Sample picture. Use your own photo on the real pin.</small></div></div>
 </section>
-<section><h2>No product yet? Start with a popular search</h2>
-<p>Choose one to make a link to Amazon's results for it. A link to one exact product is usually the better pin.</p>
-<div class="ideas" id="ideas"></div></section>
+<section><h2>100 pins to post</h2>
+<p id="count" role="status"></p>
+<p>Post 3 to 5 a day, each with your own picture. Each link opens Amazon's results for that item. For a stronger pin, find one exact product and paste its address at the top.</p>
+<div class="topics" id="topics"></div><div class="list" id="list"></div></section>
 </main>
 <footer><p>Put this in your Pinterest profile: "As an Amazon Associate I earn from qualifying purchases."</p><p><a href="https://affiliate-program.amazon.com/">Get your tracking ID from Amazon Associates</a></p></footer>
+<script src="pins.js"></script>
 <script>{
-const $=i=>document.getElementById(i),F=['tag','mine','url','name'];
-const ideas=['Desk lamp','Kitchen organizer','Wireless earbuds','Makeup bag','Throw blanket','Water bottle','Phone stand','Travel backpack'];
-let idea='Desk lamp';
-try{const s=JSON.parse(localStorage.haythamLinks||'{}');F.forEach(i=>{if(i in s)$(i).type=='checkbox'?$(i).checked=s[i]:$(i).value=s[i]});if(ideas.includes(s.idea))idea=s.idea}catch{}
+const $=i=>document.getElementById(i),F=['tag','mine','store','url','name'];
+let idea='Desk lamp',topic=PINS[0].topic,posted=[];
+const topics=[...new Set(PINS.map(p=>p.topic))];
+try{const s=JSON.parse(localStorage.haythamLinks||'{}');F.forEach(i=>{if(i in s)$(i).type=='checkbox'?$(i).checked=s[i]:$(i).value=s[i]});if(s.idea)idea=String(s.idea);if(topics.includes(s.topic))topic=s.topic;if(Array.isArray(s.posted))posted=s.posted}catch{}
+const save=()=>{try{localStorage.haythamLinks=JSON.stringify({tag:$('tag').value,mine:$('mine').checked,store:$('store').value,url:$('url').value,name:$('name').value,idea,topic,posted})}catch{}};
+const AD='\n#ad This is an affiliate link. I earn a commission if you buy.';
+const search=q=>`https://www.amazon.${$('store').value}/s?k=`+encodeURIComponent(q).replace(/%20/g,'+');
+const tagged=u=>u+(u.includes('?')?'&':'?')+'tag='+$('tag').value.trim();
+const okTag=()=>/^[a-z0-9_-]+-\d{2}$/i.test($('tag').value.trim());
 function parse(v){
-  v=v.trim();if(/^[A-Z0-9]{10}$/i.test(v))return{u:'https://www.amazon.com/dp/'+v.toUpperCase()};
+  v=v.trim();if(/^[A-Z0-9]{10}$/i.test(v))return{u:`https://www.amazon.${$('store').value}/dp/`+v.toUpperCase()};
   let u;try{u=new URL(/^https?:/i.test(v)?v:'https://'+v)}catch{return{e:'That is not a web address. Copy it again from Amazon.'}}
   if(/^(a\.co|amzn\.(to|eu|asia))$/.test(u.hostname))return{e:'That is a short link. Open it, then copy the full address from the browser.'};
   const h=u.hostname.match(/^(?:[a-z-]+\.)?amazon\.(com|ca|de|fr|it|es|nl|se|pl|ie|in|sg|ae|sa|eg|co\.uk|co\.jp|com\.(?:au|be|br|mx|tr))$/);
   if(!h)return{e:'That address is not from Amazon.'};
+  if(h[1]!=$('store').value)return{e:`This product is from amazon.${h[1]}, but your ID is for amazon.${$('store').value}. It would not pay you.`};
   const a=u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})(?=\/|$)/i);
   return a?{u:`https://www.amazon.${h[1]}/dp/${a[1].toUpperCase()}`}:{e:'Open one product on Amazon, then copy its address.'}}
 function draw(){
-  const tag=$('tag').value.trim(),okTag=/^[a-z0-9_-]+-\d{2}$/i.test(tag),raw=$('url').value.trim(),n=$('name').value.trim()||'My Amazon find';
-  const p=raw?parse(raw):{u:'https://www.amazon.com/s?k='+encodeURIComponent(idea).replace(/%20/g,'+')};
-  const ready=okTag&&$('mine').checked&&!p.e;
-  $('link').textContent=p.e?'No link yet':okTag?p.u+(p.u.includes('?')?'&':'?')+'tag='+tag:'No link yet';
-  $('text').textContent=n+'. Tap the pin to see it on Amazon.\n#ad This is an affiliate link. I earn a commission if you buy.';
-  $('state').textContent=p.e||(!okTag?'Enter your tracking ID. It looks like haytham-20.':ready?'Ready to post.':'Practice link only. It will not pay you until this is your real ID. Tick the box once Amazon gives it to you.');
+  const ok=okTag(),raw=$('url').value.trim(),n=$('name').value.trim()||'My Amazon find';
+  const p=raw?parse(raw):{u:search(idea)},id=ok&&$('mine').checked,ready=id&&!p.e;
+  $('link').textContent=p.e||!ok?'No link yet':tagged(p.u);
+  $('text').textContent=n+'. Tap the pin to see it on Amazon.'+AD;
+  $('state').textContent=p.e||(!ok?'Enter your tracking ID. It looks like haytham-20.':ready?'Ready to post.':'Practice link only. It will not pay you until this is your real ID. Tick the box once Amazon gives it to you.');
   $('c1').disabled=!ready;$('pn').textContent=n;
-  $('ideas').innerHTML=ideas.map(i=>`<button aria-pressed="${!raw&&i==idea}">${i}</button>`).join('');
-  try{localStorage.haythamLinks=JSON.stringify({tag:$('tag').value,mine:$('mine').checked,url:$('url').value,name:$('name').value,idea})}catch{}}
+  $('count').textContent=`${posted.length} of ${PINS.length} posted.`+(id?'':' Links unlock when you enter your real ID and tick the box above.');
+  document.querySelectorAll('[data-do=link]').forEach(b=>b.disabled=!id);
+  document.querySelectorAll('[data-find]').forEach(a=>a.href=search(a.dataset.find));
+  save()}
+function list(){
+  $('topics').innerHTML=topics.map(t=>`<button aria-pressed="${t==topic}">${t}</button>`).join('');
+  $('list').innerHTML=PINS.filter(p=>p.topic==topic).map(p=>{const i=PINS.indexOf(p),d=posted.includes(p.q);return `<article class="pinrow${d?' done':''}" data-i="${i}"><h3>${p.title}</h3><p>${p.desc}</p><div class="row"><button data-do="link">Copy link</button><button data-do="title">Copy title</button><button data-do="desc">Copy description</button></div><div class="foot"><label class="tick" for="p${i}"><input type="checkbox" id="p${i}"${d?' checked':''}>Posted</label><a data-find="${p.q}" href="#">Find a product</a></div></article>`}).join('');draw()}
+const copy=async(b,t)=>{const l=b.dataset.l||=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent=l,1800)};
 $('tag').addEventListener('input',()=>{$('mine').checked=false});
 F.forEach(i=>$(i).addEventListener('input',draw));
-$('ideas').onclick=e=>{const b=e.target.closest('button');if(!b)return;idea=b.textContent;$('url').value='';$('name').value=idea;draw();[...$('ideas').children][ideas.indexOf(idea)].focus()};
-for(const [b,s,l] of [['c1','link','Copy link'],['c2','text','Copy description']])$(b).onclick=async()=>{try{await navigator.clipboard.writeText($(s).textContent);$(b).textContent='Copied'}catch{$(b).textContent='Select the text to copy'}setTimeout(()=>$(b).textContent=l,1800)};
-draw();
+$('topics').onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.textContent;list();$('topics').children[topics.indexOf(topic)].focus()};
+$('list').onclick=e=>{const c=e.target.closest('article');if(!c)return;const p=PINS[c.dataset.i],b=e.target.closest('button');
+  if(b)copy(b,{link:tagged(search(p.q)),title:p.title,desc:p.desc+AD}[b.dataset.do]);
+  if(e.target.closest('a')){idea=p.q;$('name').value=p.title;$('url').value='';draw()}};
+$('list').onchange=e=>{const c=e.target.closest('article'),q=PINS[c.dataset.i].q;posted=posted.filter(x=>x!=q);if(e.target.checked)posted.push(q);c.classList.toggle('done',e.target.checked);draw()};
+$('c1').onclick=()=>copy($('c1'),$('link').textContent);$('c2').onclick=()=>copy($('c2'),$('text').textContent);
+list();
 }</script></body></html>
