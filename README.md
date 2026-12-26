@@ -1,0 +1,1 @@
+# pinterest-amazon-affiliate-links
