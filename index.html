@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haytham's link maker</title>
+<meta name="claude:search" content="An Amazon affiliate link maker for Pinterest. Enter an Amazon tracking ID, paste a product address or choose a popular search, then copy the finished link and pin text with the ad disclosure. Bright yellow page with a live pin preview. Also called an Associates link generator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#2b2008);--ink:light-dark(#1d1430,#fff4d0);--card:light-dark(#fff,#1a1406);--line:light-dark(#8a7d92,#94845a);--red:light-dark(#c8143f,#ff8099);--on:light-dark(#fff,#1a1406)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+main,footer{max-width:1120px;margin:auto;padding:clamp(24px,4vw,52px) max(4vw,16px)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px}p{margin:0 0 14px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px);align-items:start}
+label{display:block;font-weight:600;margin:16px 0 5px}
+input[type=text]{width:100%;min-height:48px;padding:10px 14px;font:inherit;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.tick{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500;margin:8px 0}.tick input{width:24px;height:24px;flex:none;accent-color:var(--red)}
+button{font:600 16px Outfit,system-ui,sans-serif;min-height:46px;padding:8px 20px;border:0;border-radius:24px;background:var(--red);color:var(--on);cursor:pointer}
+button:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.out{background:var(--card);border-radius:18px;padding:18px;margin-top:20px}
+.out b{display:block}.out code{display:block;font-size:15px;overflow-wrap:anywhere;margin:6px 0 14px;white-space:pre-wrap}
+.row{display:flex;flex-wrap:wrap;gap:10px}#state{font-weight:600;color:var(--red);margin:0 0 12px}
+.pin{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 14px 0 #0002}.pin svg{display:block;width:100%}
+.pin div{padding:16px 20px 22px}.pin strong{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}.pin small{font-size:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.ideas button{background:var(--card);color:var(--ink);border-radius:14px;min-height:58px}
+.ideas button[aria-pressed=true]{background:var(--red);color:var(--on)}
+section+section{margin-top:clamp(36px,5vw,60px)}a{color:inherit}footer{padding-top:0;font-size:15px}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<section class="top"><div>
+<h1>Haytham's link maker</h1>
+<p>Paste an Amazon product and get your link, ready for Pinterest.</p>
+<label for="tag">Your Amazon tracking ID</label>
+<input type="text" id="tag" value="haytham-20" autocapitalize="off" spellcheck="false">
+<label class="tick" for="mine"><input type="checkbox" id="mine">Amazon gave me this exact ID</label>
+<label for="url">Amazon product address</label>
+<input type="text" id="url" placeholder="https://www.amazon.com/dp/..." autocapitalize="off" spellcheck="false">
+<label for="name">Name on the pin</label>
+<input type="text" id="name" value="Desk lamp" maxlength="80">
+<div class="out"><p id="state" role="status"></p><b>Your link</b><code id="link"></code><b>Pin description</b><code id="text"></code>
+<div class="row"><button id="c1">Copy link</button><button id="c2">Copy description</button></div></div>
+</div>
+<div class="pin"><svg viewBox="0 0 300 370" role="img" aria-label="Drawing of a red desk lamp lighting a table">
+<rect width="300" height="370" fill="#ffb3a0"/><circle cx="215" cy="90" r="62" fill="#ffc9b8"/>
+<path d="M118 158 40 300H262L190 128Z" fill="#fff0b0" opacity=".8"/><rect y="300" width="300" height="70" fill="#7b2d4b"/><rect y="300" width="300" height="8" fill="#9c4163"/>
+<path d="M232 292 262 176 168 92" fill="none" stroke="#1d1430" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="262" cy="176" r="10" fill="#ffd23f"/>
+<path d="M112 160C104 104 136 74 174 82L194 126Z" fill="#c8143f"/><path d="M174 82 194 126 172 135C176 112 168 94 150 82Z" fill="#950d2f"/>
+<path d="M192 302C192 284 268 284 268 302Z" fill="#c8143f"/><path d="M58 286H142V300H58Z" fill="#2f6fb0"/><path d="M66 272H134V286H66Z" fill="#fff"/><path d="M74 246H102V272H74Z" fill="#ffd23f"/><path d="M102 251q13 8 0 16" fill="none" stroke="#ffd23f" stroke-width="5"/>
+</svg><div><strong id="pn"></strong><small>Sample picture. Use your own photo on the real pin.</small></div></div>
+</section>
+<section><h2>No product yet? Start with a popular search</h2>
+<p>Choose one to make a link to Amazon's results for it. A link to one exact product is usually the better pin.</p>
+<div class="ideas" id="ideas"></div></section>
+</main>
+<footer><p>Put this in your Pinterest profile: "As an Amazon Associate I earn from qualifying purchases."</p><p><a href="https://affiliate-program.amazon.com/">Get your tracking ID from Amazon Associates</a></p></footer>
+<script>{
+const $=i=>document.getElementById(i),F=['tag','mine','url','name'];
+const ideas=['Desk lamp','Kitchen organizer','Wireless earbuds','Makeup bag','Throw blanket','Water bottle','Phone stand','Travel backpack'];
+let idea='Desk lamp';
+try{const s=JSON.parse(localStorage.haythamLinks||'{}');F.forEach(i=>{if(i in s)$(i).type=='checkbox'?$(i).checked=s[i]:$(i).value=s[i]});if(ideas.includes(s.idea))idea=s.idea}catch{}
+function parse(v){
+  v=v.trim();if(/^[A-Z0-9]{10}$/i.test(v))return{u:'https://www.amazon.com/dp/'+v.toUpperCase()};
+  let u;try{u=new URL(/^https?:/i.test(v)?v:'https://'+v)}catch{return{e:'That is not a web address. Copy it again from Amazon.'}}
+  if(/^(a\.co|amzn\.(to|eu|asia))$/.test(u.hostname))return{e:'That is a short link. Open it, then copy the full address from the browser.'};
+  const h=u.hostname.match(/^(?:[a-z-]+\.)?amazon\.(com|ca|de|fr|it|es|nl|se|pl|ie|in|sg|ae|sa|eg|co\.uk|co\.jp|com\.(?:au|be|br|mx|tr))$/);
+  if(!h)return{e:'That address is not from Amazon.'};
+  const a=u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})(?=\/|$)/i);
+  return a?{u:`https://www.amazon.${h[1]}/dp/${a[1].toUpperCase()}`}:{e:'Open one product on Amazon, then copy its address.'}}
+function draw(){
+  const tag=$('tag').value.trim(),okTag=/^[a-z0-9_-]+-\d{2}$/i.test(tag),raw=$('url').value.trim(),n=$('name').value.trim()||'My Amazon find';
+  const p=raw?parse(raw):{u:'https://www.amazon.com/s?k='+encodeURIComponent(idea).replace(/%20/g,'+')};
+  const ready=okTag&&$('mine').checked&&!p.e;
+  $('link').textContent=p.e?'No link yet':okTag?p.u+(p.u.includes('?')?'&':'?')+'tag='+tag:'No link yet';
+  $('text').textContent=n+'. Tap the pin to see it on Amazon.\n#ad This is an affiliate link. I earn a commission if you buy.';
+  $('state').textContent=p.e||(!okTag?'Enter your tracking ID. It looks like haytham-20.':ready?'Ready to post.':'Practice link only. It will not pay you until this is your real ID. Tick the box once Amazon gives it to you.');
+  $('c1').disabled=!ready;$('pn').textContent=n;
+  $('ideas').innerHTML=ideas.map(i=>`<button aria-pressed="${!raw&&i==idea}">${i}</button>`).join('');
+  try{localStorage.haythamLinks=JSON.stringify({tag:$('tag').value,mine:$('mine').checked,url:$('url').value,name:$('name').value,idea})}catch{}}
+$('tag').addEventListener('input',()=>{$('mine').checked=false});
+F.forEach(i=>$(i).addEventListener('input',draw));
+$('ideas').onclick=e=>{const b=e.target.closest('button');if(!b)return;idea=b.textContent;$('url').value='';$('name').value=idea;draw();[...$('ideas').children][ideas.indexOf(idea)].focus()};
+for(const [b,s,l] of [['c1','link','Copy link'],['c2','text','Copy description']])$(b).onclick=async()=>{try{await navigator.clipboard.writeText($(s).textContent);$(b).textContent='Copied'}catch{$(b).textContent='Select the text to copy'}setTimeout(()=>$(b).textContent=l,1800)};
+draw();
+}</script></body></html>
